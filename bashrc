@@ -27,6 +27,28 @@ shopt -s checkwinsize
 # match all files and zero or more directories and subdirectories.
 #shopt -s globstar
 
+# set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/bin" ] ; then
+    export PATH="$HOME/bin:$PATH"
+fi
+
+# set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/.local/bin" ] ; then
+    export PATH="$HOME/.local/bin:$PATH"
+fi
+
+case ":${PATH-}:" in
+    *:"$HOME/.local/bin":*) ;;
+    *) PATH="$HOME/.local/bin${PATH:+:$PATH}" ;;
+esac
+export PATH
+
+export CHROME_EXECUTABLE="/bin/firefox"
+
+export NVM_DIR="$HOME/.config/nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
 # make less more friendly for non-text input files, see lesspipe(1)
 #[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
 
@@ -73,31 +95,8 @@ if [ -f ~/.bash_aliases ]; then
     . ~/.bash_aliases
 fi
 
-# enable programmable completion features (you don't need to enable
-# this, if it's already enabled in /etc/bash.bashrc and /etc/profile
-# sources /etc/bash.bashrc).
-if ! shopt -oq posix; then
-  if [ -f /usr/share/bash-completion/bash_completion ]; then
-    . /usr/share/bash-completion/bash_completion
-  elif [ -f /etc/bash_completion ]; then
-    . /etc/bash_completion
-  fi
-fi
-
 # exported PATHs are in the ~/.profile file
 
-# CUSTOM FUNCTIONS
-function mdless()
-  {
-      if [[ -n "$1" ]]
-      then
-          if [[ -f "$1" ]]
-          then
-              echo $1
-              cat <(echo ".TH $1 7 `command date --iso-8601` Dr.Beco Markdown") <(pandoc -t man "$1" ) | groff -K utf8 -t -T utf8 -man 2>/dev/null | less -FKr
-          fi
-      fi
-  }
 
 
 
@@ -109,23 +108,3 @@ fi
 if [ -f ~/.sdb/.sdb-completion.bash ]; then
  source ~/.sdb/.sdb-completion.bash
 fi
-
-export INSTALLED_PATH="/home/filippo/.tizen-extension-platform/server/sdktools/data"
-
-export PATH=$INSTALLED_PATH:$PATH
-
-export TIZEN_SDK_ROOT="/home/filippo/.tizen-extension-platform/server/sdktools/data"
-
-export PATH=$TIZEN_SDK_ROOT:$PATH
-
-export TIZEN_SDK="/home/filippo/.tizen-extension-platform/server/sdktools/data"
-
-export PATH=$TIZEN_SDK:$PATH
-
-export TIZEN_TOOLS_PATH="/home/filippo/.tizen-extension-platform/server/sdktools/data/tools"
-
-export PATH=$TIZEN_TOOLS_PATH:$PATH
-
-export TIZEN_CLI_PATH="/home/filippo/.tizen-extension-platform/server/sdktools/data/tools/ide/bin"
-
-export PATH=$TIZEN_CLI_PATH:$PATH
