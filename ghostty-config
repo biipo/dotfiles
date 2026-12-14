@@ -1,6 +1,7 @@
 # This is the configuration file for Ghostty.
 
-font-family = "IosevkaTerm Nerd Font Regular"
+font-family = Iosevka Term
+font-style = Regular
 font-size = 13
 
 cursor-style = block
@@ -8,6 +9,11 @@ cursor-style-blink = true
 
 window-height = 40
 window-width = 150
+
+scrollbar = system
+
+theme = light:Adwaita,dark:Adwaita Dark
+
 # This template file has been automatically created at the following
 # path since Ghostty couldn't find any existing config files on your system:
 #

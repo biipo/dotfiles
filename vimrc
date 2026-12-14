@@ -23,11 +23,19 @@ set nobackup
 set nowritebackup
 set viminfo=
 
+
 filetype on
 filetype plugin on
 filetype indent on
 filetype plugin indent on
 syntax enable
+
+set complete+=i
+" Must go after filetype directives
+augroup MyPythonSettings
+  autocmd!
+  autocmd FileType python setlocal include=\v^\s*(from\s+\zs[^\s]+|import\s+\zs[^\s]+)
+augroup END
 
 set termguicolors
 
